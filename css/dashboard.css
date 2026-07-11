@@ -1,0 +1,322 @@
+/* Importamos fuente moderna desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f8fafc; /* Un gris azulado mucho más claro */
+    color: #1e293b;
+}
+
+/* =====================================
+   1. LAYOUT
+   ===================================== */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =====================================
+   2. SIDEBAR (Azul Profesional)
+   ===================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #1e3a8a 0%, #152c68 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-area {
+    padding: 30px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-menu {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 18px 25px;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    border-left: 4px solid #38bdf8; /* Azul eléctrico para resaltar */
+}
+
+/* =====================================
+   3. TABLAS Y ACCIONES
+   ===================================== */
+.main-content { flex: 1; padding: 40px; }
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th {
+    background-color: #f1f5f9;
+    padding: 20px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.data-table td {
+    padding: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* =====================================
+   4. BOTONES MODERNOS
+   ===================================== */
+button { cursor: pointer; transition: transform 0.1s, opacity 0.2s; }
+button:active { transform: scale(0.98); }
+
+.btn-nuevo { background-color: #0f172a; color: white; padding: 12px 24px; border-radius: 8px; border: none; font-weight: 600; }
+.btn-editar { background-color: #f59e0b; color: white; border-radius: 6px; padding: 8px 16px; border: none; }
+.btn-borrar { background-color: #ef4444; color: white; border-radius: 6px; padding: 8px 16px; border: none; }
+
+/* =====================================
+   5. FORMULARIOS ELEVADOS
+   ===================================== */
+#registroUsuarioForm, #registroRolForm, #registroPermisoForm {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+}
+
+.btn-grabar { background-color: #22c55e; color: white; border-radius: 8px; padding: 14px; border: none; font-size: 1rem; }
+
+/* Badges de estado */
+.badge-estado { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.activo { background-color: #dcfce7; color: #166534; }
+.inactivo { background-color: #fee2e2; color: #991b1b; }
+
+/* Estilos adicionales para un look Pro */
+:root {
+    --primary: #1e3a8a;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --text-muted: #64748b;
+}
+
+/* Mejora el contenedor principal */
+.main-content {
+    background-color: #f8fafc;
+    padding: 30px;
+}
+
+/* Tarjetas modernas */
+.table-section, .form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Tabla con efecto hover */
+.data-table tbody tr:hover {
+    background-color: #f1f5f9;
+    transition: background 0.2s;
+}
+
+/* Botones con estilo Ghost (más limpio) */
+.btn-editar { background-color: transparent; color: #f59e0b; border: 1px solid #f59e0b; }
+.btn-editar:hover { background-color: #f59e0b; color: white; }
+
+.btn-borrar { background-color: transparent; color: #ef4444; border: 1px solid #ef4444; }
+.btn-borrar:hover { background-color: #ef4444; color: white; }
+
+/* =====================================
+   FORZAR DISEÑO DE FORMULARIOS 
+   ===================================== */
+.form-row {
+    display: flex;
+    flex-wrap: wrap; /* Evita que se aplasten si la pantalla es pequeña */
+    gap: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column !important; /* Fuerza al cajón a ir DEBAJO del texto */
+    flex: 1;
+    min-width: 250px; /* Tamaño mínimo para que no se deformen */
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 14px;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100% !important; /* Fuerza a ocupar todo el espacio del contenedor */
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+}
+
+/* Arreglo de los botones secundarios perdidos */
+.btn-volver, 
+.btn-reiniciar {
+    background-color: #64748b !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 20px !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.btn-volver:hover, 
+.btn-reiniciar:hover {
+    background-color: #475569 !important;
+}
+/* =====================================
+   MODO OSCURO (DARK MODE)
+   ===================================== */
+body.dark-mode {
+    background-color: #0f172a; /* Fondo principal oscuro */
+    color: #f8fafc;
+}
+
+body.dark-mode .main-content {
+    background-color: #0f172a;
+}
+
+body.dark-mode .topbar {
+    background-color: #1e293b;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .topbar button {
+    color: #f1c40f !important; /* Sol amarillo */
+}
+
+/* Tarjetas y Tablas en oscuro */
+body.dark-mode .table-section, 
+body.dark-mode .form-section,
+body.dark-mode #registroUsuarioForm,
+body.dark-mode #registroRolForm,
+body.dark-mode #registroMenuForm {
+    background-color: #1e293b;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .data-table {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .data-table th {
+    background-color: #0f172a;
+    color: #94a3b8;
+    border-bottom: 1px solid #334155;
+}
+
+body.dark-mode .data-table td {
+    border-bottom: 1px solid #334155;
+}
+
+/* Formularios en oscuro */
+body.dark-mode .form-group label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .form-group input, 
+body.dark-mode .form-group select, 
+body.dark-mode .form-group textarea {
+    background-color: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark-mode .form-group input:focus, 
+body.dark-mode .form-group select:focus {
+    border-color: #38bdf8;
+}
+/* FORZAR REGLAS DE FORMULARIO DE USUARIOS */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column !important;
+    flex: 1;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100% !important;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Opcional: Para resaltar los inactivos */
+.data-table tr.inactivo {
+    background-color: #f8fafc;
+    color: #64748b;
+}
+/* Estilo para los desactivados */
+.data-table tr.inactivo {
+    opacity: 0.6;
+    background-color: #f1f5f9;
+}
+
+/* Badge de colores */
+.badge.activo { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 4px; }
+.badge.inactivo { background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; }

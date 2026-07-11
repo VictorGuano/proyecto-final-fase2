@@ -1,0 +1,64 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+
+title Diagrama de Clases - Sistema de Gestión
+
+class Rol {
+  + id_rol: INT
+  + nombre_rol: VARCHAR(50)
+  + estado: ENUM('Activo', 'Inactivo')
+  --
+  + crearRol(): void
+  + editarRol(): void
+  + borrarRol(): void
+}
+
+class Usuario {
+  + id_usuario: INT
+  + nombre: VARCHAR(100)
+  + apellido: VARCHAR(100)
+  + cedula: VARCHAR(10)
+  + email: VARCHAR(150)
+  + username: VARCHAR(50)
+  + password: VARCHAR(255)
+  + estado: ENUM('Activo', 'Inactivo')
+  + id_rol: INT
+  --
+  + crearUsuario(): void
+  + editarUsuario(): void
+  + borrarUsuario(): void
+  + verificarCredenciales(): boolean
+}
+
+class Menu {
+  + id_menu: INT
+  + nombre_opcion: VARCHAR(100)
+  + url_destino: VARCHAR(255)
+  + estado: ENUM('Activo', 'Inactivo')
+  --
+  + crearMenu(): void
+  + editarMenu(): void
+  + borrarMenu(): void
+}
+
+class Permiso {
+  + id_rol: INT
+  + id_menu: INT
+  --
+  + guardarMatriz(): void
+  + cargarPermisos(): array
+}
+
+' Relaciones
+Rol "1" -- "0..*" Usuario : tiene >
+Rol "1" -- "0..*" Permiso : asignado a >
+Menu "1" -- "0..*" Permiso : contiene <
+
+note right of Permiso
+  Esta es la tabla puente (matriz)
+  que conecta los Roles con
+  las Opciones de Menú.
+end note
+
+@enduml

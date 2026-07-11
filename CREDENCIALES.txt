@@ -1,0 +1,6 @@
+usuario:admin
+contraseña:admin
+
+/Si se requiere crear usuario admin desde 0  entonces ingrese a setup.php 
+por primera  vez :
+http://localhost:8081/NRC30713/NRC30713/5_DE_JULIO_GUANO/setup.php

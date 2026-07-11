@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - Sistema de Gestión</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Acceso al Sistema</h2>
+        
+        <div id="error-message">Por favor, complete todos los campos.</div>
+
+        <form id="loginForm" action="php/auth.php" method="POST">
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="usuario" placeholder="Ingrese su usuario" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Ingrese su contraseña">
+            </div>
+
+            <button type="submit" class="btn-ingresar">Ingresar</button>
+        </form>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

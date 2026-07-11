@@ -1,0 +1,203 @@
+/* =========================================
+   ESTILOS GENERALES Y DE LOGIN
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495e;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.btn-ingresar {
+    width: 100%;
+    padding: 12px;
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.btn-ingresar:hover {
+    background-color: #152c68;
+}
+
+/* Mensaje de error oculto por defecto */
+#error-message {
+    color: #e74c3c;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: none;
+}
+
+
+/* =========================================
+   ESTILOS DE LA MATRIZ DE PERMISOS
+   ========================================= */
+
+/* Centrar checkboxes en la tabla de asignación */
+.checkbox-cell { 
+    text-align: center; 
+}
+.checkbox-cell input[type="checkbox"] { 
+    transform: scale(1.3); 
+    cursor: pointer; 
+}
+
+/* Estilos de la Vista Previa del Menú (Estilo ESPE) */
+.preview-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #ccc;
+}
+
+.preview-navbar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #f8f9fa;
+    display: flex; /* Esto es lo que los pone en fila horizontal */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.preview-navbar > li {
+    position: relative;
+}
+
+.preview-navbar > li > a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #1a432b; 
+    font-weight: bold;
+}
+
+.preview-navbar > li:hover > a {
+    background-color: #e9ecef;
+}
+
+/* El cuadro negro desplegable */
+.preview-dropdown {
+    display: none; /* Oculto por defecto */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #212529; 
+    min-width: 220px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Mostrar al pasar el mouse */
+.preview-navbar > li:hover .preview-dropdown {
+    display: block;
+}
+
+/* Opciones dentro del cuadro negro */
+.preview-dropdown li a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #343a40;
+}
+
+.preview-dropdown li a:hover {
+    background-color: #495057; 
+    border-left: 4px solid #f39c12; 
+}
+/* =========================================
+   ALERTAS DEL SISTEMA
+   ========================================= */
+.alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+.alerta-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+.alerta-exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Estilo para filas activas */
+.data-table tr.activo {
+    background-color: #f0fdf4; /* Verde muy claro */
+}
+
+/* Estilo para filas inactivas */
+.data-table tr.inactivo {
+    background-color: #f1f5f9; /* Gris azulado muy claro */
+    opacity: 0.8;
+}
+
+/* Badge activo */
+.badge.activo { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+/* Badge inactivo */
+.badge.inactivo { background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-weight: bold; }

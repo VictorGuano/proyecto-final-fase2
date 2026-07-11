@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Administrador as admin
+actor "Usuario del Sistema\n(Profesor, Inspector, Estudiante, Conserje)" as usuario
+
+rectangle "Sistema de Gestión y Permisos" {
+  usecase "Iniciar Sesión" as UC_Login
+  usecase "Cerrar Sesión" as UC_Logout
+  
+  usecase "Gestionar Usuarios\n(Crear, Editar, Borrar)" as UC_Usuarios
+  usecase "Gestionar Opciones de Menú" as UC_Menus
+  usecase "Gestionar Roles" as UC_Roles
+  usecase "Asignar Matriz de Permisos" as UC_Matriz
+  usecase "Previsualizar Accesos" as UC_Preview
+  
+  usecase "Navegar por Menús Autorizados" as UC_Navegar
+}
+
+' Herencia: El administrador hereda las funciones básicas de un usuario normal
+admin -|> usuario
+
+' Interacciones del Usuario normal
+usuario --> UC_Login
+usuario --> UC_Logout
+usuario --> UC_Navegar
+
+' Interacciones exclusivas del Administrador
+admin --> UC_Usuarios
+admin --> UC_Menus
+admin --> UC_Roles
+admin --> UC_Matriz
+admin --> UC_Preview
+
+' Dependencias (Includes) - Exigen estar logueado para poder realizarse
+UC_Usuarios ..> UC_Login : <<include>>
+UC_Menus ..> UC_Login : <<include>>
+UC_Roles ..> UC_Login : <<include>>
+UC_Matriz ..> UC_Login : <<include>>
+UC_Navegar ..> UC_Login : <<include>>
+
+@enduml
