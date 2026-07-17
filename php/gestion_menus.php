@@ -7,10 +7,31 @@ if (!isset($_SESSION['id_usuario'])) {
     exit();
 }
 
-// Consultamos los menús activos
-
-$sql = "SELECT * FROM menus ORDER BY estado DESC, id_menu ASC";
+// Consultamos los menús de la tabla gestionada ordenándolos por jerarquía (padres e hijos agrupados)
+$sql = "SELECT * FROM menus ORDER BY CASE WHEN id_padre IS NULL THEN id_menu ELSE id_padre END ASC, id_padre IS NOT NULL ASC, id_menu ASC";
 $resultado_menus = $conn->query($sql);
+
+// Consultar los IDs de menús que tienen hijos
+$sql_check_hijos = "SELECT DISTINCT id_padre FROM menus WHERE id_padre IS NOT NULL AND id_padre != 0";
+$res_check = $conn->query($sql_check_hijos);
+$padres_con_hijos = [];
+if ($res_check) {
+    while ($r = $res_check->fetch_assoc()) {
+        $padres_con_hijos[] = $r['id_padre'];
+    }
+}
+
+// Consultar las opciones de menú autorizadas para el sidebar según el rol de la sesión
+$id_rol_session = $_SESSION['id_rol'];
+$sql_sidebar = "SELECT om.nombre_opcion, om.ruta_enlace 
+                FROM opciones_menu om 
+                INNER JOIN permisos_por_rol ppr ON om.id_opcion = ppr.id_opcion 
+                WHERE ppr.id_rol = ? AND om.estado = 'Activo' AND ppr.leer = 1 
+                ORDER BY om.id_opcion ASC";
+$stmt_sidebar = $conn->prepare($sql_sidebar);
+$stmt_sidebar->bind_param("i", $id_rol_session);
+$stmt_sidebar->execute();
+$resultado_sidebar = $stmt_sidebar->get_result();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,33 +41,54 @@ $resultado_menus = $conn->query($sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Menús</title>
     
-    <link rel="stylesheet" href="../css/dashboard.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=<?php echo time(); ?>">
+    <script src="../js/modo_oscuro.js?v=<?php echo time(); ?>" defer></script>
+    <script src="../js/buscador.js?v=<?php echo time(); ?>" defer></script>
 </head>
 <body>
     
     <div class="dashboard-layout">
         <aside class="sidebar">
-    <div class="logo-area">
-        <h3>Hola, <?php echo htmlspecialchars($_SESSION['username']); ?></h3>
-    </div>
-    <ul class="nav-menu">
-        <li><a href="dashboard.php"><i class="fas fa-users"></i> Gestión de Usuarios</a></li>
-        <li><a href="gestion_menus.php"><i class="fas fa-bars"></i> Gestión de Menús</a></li>
-        <li><a href="gestion_roles.php"><i class="fas fa-user-tag"></i> Gestión de Roles</a></li>
-        <li><a href="matriz_permisos.php"><i class="fas fa-shield-alt"></i> Matriz de Permisos</a></li>
-        <li><a href="logout.php" class="btn-salir"><i class="fas fa-power-off"></i> Cerrar Sesión</a></li>
-    </ul>
-</aside>
+            <div class="logo-area">
+                <h3>Hola, <?php echo htmlspecialchars($_SESSION['username']); ?></h3>
+            </div>
+            <ul class="nav-menu">
+                <?php while($opcion = $resultado_sidebar->fetch_assoc()): 
+                    // Mapear iconos para las opciones administrativas
+                    $icono_class = 'fa-bars';
+                    $nombre_lower = strtolower($opcion['nombre_opcion']);
+                    if (strpos($nombre_lower, 'usuario') !== false) {
+                        $icono_class = 'fa-users';
+                    } elseif (strpos($nombre_lower, 'menú') !== false || strpos($nombre_lower, 'menu') !== false) {
+                        $icono_class = 'fa-bars';
+                    } elseif (strpos($nombre_lower, 'rol') !== false) {
+                        $icono_class = 'fa-user-tag';
+                    } elseif (strpos($nombre_lower, 'permiso') !== false || strpos($nombre_lower, 'seguridad') !== false) {
+                        $icono_class = 'fa-shield-alt';
+                    }
+                ?>
+                    <li>
+                        <a href="<?php echo htmlspecialchars($opcion['ruta_enlace']); ?>">
+                            <i class="fas <?php echo $icono_class; ?>"></i> 
+                            <?php echo htmlspecialchars($opcion['nombre_opcion']); ?>
+                        </a>
+                    </li>
+                <?php endwhile; ?>
+                <li><a href="logout.php" class="btn-salir"><i class="fas fa-power-off"></i> Cerrar Sesión</a></li>
+            </ul>
+        </aside>
 
         <main class="main-content">
-            <header class="topbar">
+            <header class="topbar" style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>Módulo: Gestión de Menús</h2>
+                <button id="btn-modo-oscuro" class="btn-toggle"><i class="fas fa-moon"></i></button>
             </header>
 
             <section class="table-section" id="bloqueTablaMenus">
+                <h3>Opciones de Menú Disponibles</h3>
                 <div class="action-bar">
-                    <h3>Opciones de Menú Disponibles</h3><br><br>
-                    <button class="btn-nuevo" onclick="mostrarFormularioMenu()">+ Nueva Opción</button>
+                    <button type="button" class="btn-nuevo" id="btn-nuevo">+ Nueva Opción</button>
+                    <input type="text" id="buscador" placeholder="Buscar registros...">
                 </div>
                 
                 <table class="data-table">
@@ -61,34 +103,43 @@ $resultado_menus = $conn->query($sql);
         </tr>
     </thead>
    <tbody>
-    <?php while($fila = $resultado_menus->fetch_assoc()): ?>
-    <tr class="<?php echo strtolower($fila['estado']); ?>">
-        
-        <td><?php echo 'M' . str_pad($fila['id_menu'], 3, "0", STR_PAD_LEFT); ?></td>
-        
-        <td><i class="fas <?php echo htmlspecialchars($fila['icono'] ?? 'fa-bars'); ?> fa-lg" style="color: #1e3a8a;"></i></td>
-        
-        <td><?php echo htmlspecialchars($fila['nombre_opcion']); ?></td>
-        <td><code><?php echo htmlspecialchars($fila['url_destino']); ?></code></td>
-        
-        <td>
-            <span class="badge <?php echo strtolower($fila['estado']); ?>">
-                <?php echo $fila['estado']; ?>
-            </span>
-        </td>
-        
-        <td>
-            <button type="button" class="btn-editar" 
-                data-id="<?php echo $fila['id_menu']; ?>"
-                data-nombre="<?php echo htmlspecialchars($fila['nombre_opcion'], ENT_QUOTES); ?>"
-                data-url="<?php echo htmlspecialchars($fila['url_destino'], ENT_QUOTES); ?>"
-                data-icono="<?php echo htmlspecialchars($fila['icono'] ?? 'fa-bars', ENT_QUOTES); ?>"
-                data-estado="<?php echo $fila['estado']; ?>"
-                onclick="editarMenu(this)">
-                <i class="fas fa-pencil-alt"></i>
-            </button>
+     <?php while($opcion = $resultado_menus->fetch_assoc()): 
+        $clase_hijo = !empty($opcion['id_padre']) ? 'menu-hijo' : '';
+        $tiene_hijos = in_array($opcion['id_menu'], $padres_con_hijos) ? 1 : 0;
+     ?>
+     <tr class="<?php echo strtolower($opcion['estado']) . ' ' . $clase_hijo; ?>">
+         
+         <td><?php echo 'M' . str_pad($opcion['id_menu'], 3, "0", STR_PAD_LEFT); ?></td>
+         
+         <td><i class="fas <?php echo htmlspecialchars($opcion['icono'] ?? 'fa-bars'); ?> fa-lg" style="color: #1e3a8a;"></i></td>
+         
+         <?php if (!empty($opcion['id_padre'])): ?>
+             <td style="padding-left: 30px; color: #555; font-style: italic;">↳ <?php echo htmlspecialchars($opcion['nombre_opcion']); ?></td>
+         <?php else: ?>
+             <td><?php echo htmlspecialchars($opcion['nombre_opcion']); ?></td>
+         <?php endif; ?>
+         <td><code><?php echo htmlspecialchars($opcion['url_destino']); ?></code></td>
+         
+         <td>
+             <span class="badge <?php echo strtolower($opcion['estado']); ?>">
+                 <?php echo $opcion['estado']; ?>
+             </span>
+         </td>
+         
+         <td class="acciones">
+             <button type="button" class="btn-editar" style="background-color: transparent; border: 1px solid #f39c12; color: #f39c12; border-radius: 4px; padding: 5px 8px; cursor: pointer; margin-right: 5px;"
+                 data-id="<?php echo $opcion['id_menu']; ?>" 
+                 data-nombre="<?php echo $opcion['nombre_opcion']; ?>" 
+                 data-url="<?php echo $opcion['url_destino']; ?>" 
+                 data-icono="<?php echo $opcion['icono']; ?>" 
+                 data-estado="<?php echo $opcion['estado']; ?>"
+                 data-padre="<?php echo $opcion['id_padre']; ?>"
+                 data-tiene-hijos="<?php echo $tiene_hijos; ?>">
+                 <i class="fas fa-pencil-alt"></i>
+             </button>
 
-            <button type="button" class="btn-borrar" onclick="borrarMenu(<?php echo $fila['id_menu']; ?>)">
+            <button type="button" class="btn-eliminar" style="background-color: transparent; border: 1px solid #e74c3c; color: #e74c3c; border-radius: 4px; padding: 5px 8px; cursor: pointer;"
+                data-id="<?php echo $opcion['id_menu']; ?>">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </td>
@@ -101,7 +152,7 @@ $resultado_menus = $conn->query($sql);
             <section class="form-section" id="bloqueFormularioMenu" style="display: none;">
                 <div class="action-bar">
                     <h3 id="tituloFormularioMenu">Crear Nueva Opción de Menú</h3>
-                    <button class="btn-volver" onclick="ocultarFormularioMenu()">← Volver a la tabla</button>
+                    <button type="button" class="btn-volver">← Volver a la tabla</button>
                 </div>
 
                 <form id="registroMenuForm" action="procesar_menu.php" method="POST">
@@ -139,6 +190,25 @@ $resultado_menus = $conn->query($sql);
         </div>
     </div>
 
+    <div class="form-row">
+        <div class="form-group">
+            <label>Menú Padre</label>
+            <select name="id_padre" id="id_padre">
+                <option value="">Ninguno (Es Padre)</option>
+                <?php
+                // Consultar únicamente los menús padres activos para rellenar el select (evitar menús nieto)
+                $sql_select_padres = "SELECT id_menu, nombre_opcion FROM menus WHERE (id_padre IS NULL OR id_padre = 0 OR id_padre = '') AND estado = 'Activo' ORDER BY nombre_opcion ASC";
+                $res_select_padres = $conn->query($sql_select_padres);
+                if ($res_select_padres) {
+                    while($padre = $res_select_padres->fetch_assoc()) {
+                        echo '<option value="' . $padre['id_menu'] . '">' . htmlspecialchars($padre['nombre_opcion']) . '</option>';
+                    }
+                }
+                ?>
+            </select>
+        </div>
+    </div>
+
     <div class="form-actions">
         <button type="submit" class="btn-grabar">Guardar Menú</button>
         <button type="reset" class="btn-reiniciar">Limpiar</button>
@@ -148,7 +218,6 @@ $resultado_menus = $conn->query($sql);
         </main>
     </div>
 
-    <script src="../js/menus.js"></script>
-    <script src="../js/modo_oscuro.js"></script>
+    <script src="../js/menus.js?v=<?php echo time(); ?>" defer></script>
 </body>
 </html>

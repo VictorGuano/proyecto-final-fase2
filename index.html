@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio de Sesión - Sistema de Gestión</title>
     <link rel="stylesheet" href="css/style.css">
-</head>
+    <!-- Google reCAPTCHA v2 API -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>s
 <body>
 
     <div class="login-container">
@@ -22,6 +24,11 @@
             <div class="form-group">
                 <label for="password">Contraseña</label>
                 <input type="password" id="password" name="password" placeholder="Ingrese su contraseña">
+            </div>
+
+            <div class="form-group">
+                
+                <div class="g-recaptcha" data-sitekey="6Lf3XE4tAAAAAPqmlFCYnFELNXRpSgTCLp1qNhGi"></div>
             </div>
 
             <button type="submit" class="btn-ingresar">Ingresar</button>

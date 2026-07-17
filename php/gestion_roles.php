@@ -7,7 +7,7 @@ if (!isset($_SESSION['id_usuario'])) {
     exit();
 }
 
-$sql = "SELECT * FROM roles WHERE estado = 'Activo'";
+$sql = "SELECT * FROM roles ORDER BY id_rol ASC";
 $resultado_roles = $conn->query($sql);
 ?>
 <!DOCTYPE html>
@@ -15,9 +15,11 @@ $resultado_roles = $conn->query($sql);
 <head>
     <meta charset="UTF-8">
     <title>Gestión de Roles</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/dashboard.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../js/modo_oscuro.js?v=<?php echo time(); ?>" defer></script>
+    <script src="../js/buscador.js?v=<?php echo time(); ?>" defer></script>
 </head>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <body>
     
     <div class="dashboard-layout">
@@ -35,14 +37,16 @@ $resultado_roles = $conn->query($sql);
         </aside>
 
         <main class="main-content">
-            <header class="topbar">
+            <header class="topbar" style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>Módulo: Gestión de Roles</h2>
+                <button id="btn-modo-oscuro" class="btn-toggle"><i class="fas fa-moon"></i></button>
             </header>
 
             <section class="table-section" id="bloqueTablaRoles">
+                <h3>Roles Disponibles en el Sistema</h3>
                 <div class="action-bar">
-                    <h3>Roles Disponibles en el Sistema</h3><br><br>
-                    <button class="btn-nuevo" onclick="mostrarFormularioRol()">+ Nuevo Rol</button>
+                    <button type="button" class="btn-nuevo" id="btn-nuevo" onclick="mostrarFormularioRol()">+ Nuevo Rol</button>
+                    <input type="text" id="buscador" placeholder="Buscar registros...">
                 </div>
                 
                <table class="data-table">
@@ -126,8 +130,6 @@ $resultado_roles = $conn->query($sql);
             </section>
         </main>
     </div>
-    
-    <script src="../js/roles.js?v=2"></script>
-    <script src="../js/modo_oscuro.js"></script>
+    <script src="../js/roles.js?v=<?php echo time(); ?>" defer></script>
 </body>
 </html>

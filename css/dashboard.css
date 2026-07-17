@@ -320,3 +320,253 @@ body.dark-mode .form-group select:focus {
 /* Badge de colores */
 .badge.activo { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 4px; }
 .badge.inactivo { background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; }
+
+/* Estilo para los submenús */
+.menu-hijo {
+    background-color: #e3f2fd !important;
+}
+.menu-hijo td:first-child {
+    padding-left: 40px !important;
+}
+
+/* Buscador moderno */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+#buscador {
+    width: 350px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+    background-color: #ffffff;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+#buscador:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Modo oscuro para buscador */
+body.dark-mode #buscador {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+}
+body.dark-mode #buscador:focus {
+    border-color: #3b82f6;
+}
+
+/* Limpieza visual de tablas y contenedores */
+.table-section {
+    margin-bottom: 20px !important;
+    padding: 20px !important;
+}
+.data-table {
+    margin-top: 15px !important;
+}
+
+/* Corrección del Modo Oscuro en TODAS las tablas */
+body.dark-mode .data-table,
+body.dark-mode .data-table tr,
+body.dark-mode .data-table th,
+body.dark-mode .data-table td {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+/* =========================================
+   ESTILOS DE LA MATRIZ DE PERMISOS
+   ========================================= */
+
+/* Centrar checkboxes en la tabla de asignación */
+.checkbox-cell { 
+    text-align: center; 
+}
+.checkbox-cell input[type="checkbox"] { 
+    transform: scale(1.3); 
+    cursor: pointer; 
+}
+
+/* Estilos de la Vista Previa del Menú (Estilo ESPE) */
+.preview-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #ccc;
+}
+
+.preview-navbar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #f8f9fa;
+    display: flex; /* Esto es lo que los pone en fila horizontal */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.preview-navbar > li {
+    position: relative;
+}
+
+.preview-navbar > li > a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #1a432b; 
+    font-weight: bold;
+}
+
+.preview-navbar > li:hover > a {
+    background-color: #e9ecef;
+}
+
+/* El cuadro negro desplegable */
+.preview-dropdown {
+    display: none; /* Oculto por defecto */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #212529; 
+    min-width: 220px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Mostrar al pasar el mouse */
+.preview-navbar > li:hover .preview-dropdown {
+    display: block;
+}
+
+/* Opciones dentro del cuadro negro */
+.preview-dropdown li a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #343a40;
+}
+
+.preview-dropdown li a:hover {
+    background-color: #495057; 
+    border-left: 4px solid #f39c12; 
+}
+
+/* =========================================
+   ALERTAS DEL SISTEMA
+   ========================================= */
+.alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+.alerta-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+.alerta-exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Estilo para filas activas */
+.data-table tr.activo {
+    background-color: #f0fdf4;
+}
+
+/* Tarea 3: Estilos Oscuros para Componentes Específicos */
+body.dark-mode .preview-container {
+    border-top-color: #334155 !important;
+}
+body.dark-mode .preview-navbar {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .preview-navbar > li > a {
+    color: #f8fafc !important;
+}
+body.dark-mode .preview-navbar > li:hover > a {
+    background-color: #334155 !important;
+}
+
+/* Botón de alternancia de modo oscuro universal */
+.btn-toggle {
+    background: none !important;
+    border: none !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    color: #1e3a8a !important;
+    outline: none !important;
+    transition: color 0.3s;
+}
+body.dark-mode .btn-toggle {
+    color: #f1c40f !important;
+}
+
+/* =====================================
+   REPARACIÓN DE CABECERA Y BUSCADOR
+   ===================================== */
+/* 1. Arregla el botón de la luna/sol */
+.topbar {
+    display: flex;
+    justify-content: space-between; /* Separa el título del botón */
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 30px;
+}
+
+.btn-toggle {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: #1e3a8a;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-toggle:hover {
+    transform: scale(1.1);
+}
+
+body.dark-mode .btn-toggle {
+    color: #f1c40f; /* Color amarillo para el sol */
+}
+
+/* 2. Arregla el botón +Nuevo y el Buscador */
+.action-bar {
+    display: flex;
+    justify-content: space-between; /* Envía uno a la izquierda y otro a la derecha */
+    align-items: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+#buscador {
+    width: 100%;
+    max-width: 400px; /* Tamaño grande */
+    padding: 12px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    outline: none;
+    background-color: #fff;
+}
+
+body.dark-mode #buscador {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #fff;
+}

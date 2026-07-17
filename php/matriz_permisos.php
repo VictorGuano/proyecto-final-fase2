@@ -15,8 +15,8 @@ while ($row = $resultado_roles->fetch_assoc()) {
     $roles[] = $row;
 }
 
-// 2. Obtener todos los menús activos (Filas)
-$sql_menus = "SELECT id_menu, nombre_opcion FROM menus WHERE estado = 'Activo' ORDER BY id_menu";
+// 2. Obtener todos los menús de la tabla (Filas), ordenados por jerarquía
+$sql_menus = "SELECT id_menu, nombre_opcion, id_padre, url_destino FROM menus ORDER BY CASE WHEN id_padre IS NULL THEN id_menu ELSE id_padre END ASC, id_padre IS NOT NULL ASC, id_menu ASC";
 $resultado_menus = $conn->query($sql_menus);
 $menus = [];
 while ($row = $resultado_menus->fetch_assoc()) {
@@ -38,7 +38,7 @@ while ($row = $resultado_permisos->fetch_assoc()) {
 
     <meta charset="UTF-8">
     <title>Matriz de Permisos</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/dashboard.css?v=<?php echo time(); ?>">
     <style>
         /* Un poco de CSS extra solo para centrar los checkboxes en la tabla */
         .checkbox-cell { text-align: center; }
@@ -63,8 +63,9 @@ while ($row = $resultado_permisos->fetch_assoc()) {
         </aside>
 
         <main class="main-content">
-            <header class="topbar">
+            <header class="topbar" style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>Módulo: Matriz de Permisos</h2>
+                <button id="btn-modo-oscuro" class="btn-toggle"><i class="fas fa-moon"></i></button>
             </header>
 
             <section class="table-section">
@@ -86,7 +87,11 @@ while ($row = $resultado_permisos->fetch_assoc()) {
                             <?php if (count($menus) > 0): ?>
                                 <?php foreach ($menus as $menu): ?>
                                 <tr>
-                                    <td><strong><?php echo htmlspecialchars($menu['nombre_opcion']); ?></strong></td>
+                                    <?php if (!empty($menu['id_padre'])): ?>
+                                        <td style="padding-left: 30px; color: #555; font-style: italic;">↳ <?php echo htmlspecialchars($menu['nombre_opcion']); ?></td>
+                                    <?php else: ?>
+                                        <td><?php echo htmlspecialchars($menu['nombre_opcion']); ?></td>
+                                    <?php endif; ?>
                                     
                                     <?php foreach ($roles as $rol): ?>
                                         <?php 
@@ -110,9 +115,9 @@ while ($row = $resultado_permisos->fetch_assoc()) {
                     </div>
                 </form>
             </section>
-         <div class="preview-container">
+            <section class="table-section preview-container" style="margin-top: 30px; margin-bottom: 50px; min-height: 350px; padding-bottom: 30px;">
                 <style>
-                    .preview-container { margin-top: 40px; padding-top: 20px; border-top: 2px dashed #ccc; }
+                    .preview-container { margin-top: 40px; padding-top: 20px; }
                     .preview-navbar { list-style: none; padding: 0; margin: 0; background-color: #f8f9fa; display: flex; border: 1px solid #ddd; border-radius: 5px; }
                     .preview-navbar > li { position: relative; }
                     .preview-navbar > li > a { display: block; padding: 15px 20px; text-decoration: none; color: #1a432b; font-weight: bold; }
@@ -133,20 +138,43 @@ while ($row = $resultado_permisos->fetch_assoc()) {
                             <ul class="preview-dropdown">
                                 <?php
                                 $tiene_menus = false;
-                                // Recorremos los menús para ver cuáles tiene habilitados este rol
+                                $menus_rol = [];
                                 foreach ($menus as $menu) {
                                     if (isset($permisos_actuales[$rol['id_rol']][$menu['id_menu']])) {
-                                        echo '<li><a href="javascript:void(0)">' . htmlspecialchars($menu['nombre_opcion']) . '</a></li>';
+                                        $menus_rol[$menu['id_menu']] = [
+                                            'id_menu' => $menu['id_menu'],
+                                            'nombre_opcion' => $menu['nombre_opcion'],
+                                            'id_padre' => $menu['id_padre'],
+                                            'url_destino' => $menu['url_destino'],
+                                            'hijos' => []
+                                        ];
                                         $tiene_menus = true;
                                     }
-                                  
                                 }
-                                
-                                // Si no tiene ningún permiso, mostramos un mensaje por defecto
-                                if (!$tiene_menus) {
+
+                                if ($tiene_menus) {
+                                    $arbol_menus = [];
+                                    foreach ($menus_rol as $id => &$m) {
+                                        $padre_id = $m['id_padre'];
+                                        if ($padre_id && isset($menus_rol[$padre_id])) {
+                                            $menus_rol[$padre_id]['hijos'][] = &$m;
+                                        } else {
+                                            $arbol_menus[] = &$m;
+                                        }
+                                    }
+                                    unset($m);
+
+                                    foreach ($arbol_menus as $m) {
+                                        $href_padre = ($m['url_destino'] !== '#') ? htmlspecialchars($m['url_destino']) : 'javascript:void(0)';
+                                        $target_padre = ($m['url_destino'] !== '#') ? ' target="_blank"' : '';
+                                        echo '<li><a href="' . $href_padre . '"' . $target_padre . ' style="font-weight: bold; border-left: 3px solid #1a432b;">' . htmlspecialchars($m['nombre_opcion']) . '</a></li>';
+                                        foreach ($m['hijos'] as $hijo) {
+                                            echo '<li><a href="' . htmlspecialchars($hijo['url_destino']) . '" target="_blank" style="margin-left: 20px; border-left: 2px solid #f39c12; font-size: 0.9em; padding-left: 10px; color: #ccc;">' . htmlspecialchars($hijo['nombre_opcion']) . '</a></li>';
+                                        }
+                                    }
+                                } else {
                                     echo '<li><a href="javascript:void(0)" style="color: #888; font-style: italic;">Sin accesos asignados</a></li>';
                                 }
-                                echo '<br><br>'; 
                                 ?>
                             </ul>
                             
@@ -154,11 +182,12 @@ while ($row = $resultado_permisos->fetch_assoc()) {
                     
                     <?php endforeach; ?>
                 </ul>
-            </div>
+            </section>
             
 
 
         </main>
     </div>
+    <script src="../js/modo_oscuro.js?v=<?php echo time(); ?>" defer></script>
 </body>
 </html>

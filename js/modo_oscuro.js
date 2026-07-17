@@ -1,30 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const btnDarkMode = document.getElementById('btn-dark-mode');
-    const iconoDarkMode = btnDarkMode.querySelector('i');
+    // Busca el botón en la página actual
+    const btnToggle = document.getElementById('btn-modo-oscuro');
     
-    // 1. Revisar si el usuario ya tenía el modo oscuro activado antes
-    const temaActual = localStorage.getItem('tema');
-    if (temaActual === 'oscuro') {
-        document.body.classList.add('dark-mode');
-        iconoDarkMode.classList.remove('fa-moon');
-        iconoDarkMode.classList.add('fa-sun'); // Cambia el icono a un sol
-    }
-
-    // 2. Darle la función al botón al hacer clic
-    btnDarkMode.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        
-        let tema = 'claro';
-        if (document.body.classList.contains('dark-mode')) {
-            tema = 'oscuro';
-            iconoDarkMode.classList.remove('fa-moon');
-            iconoDarkMode.classList.add('fa-sun');
+    // Función para aplicar el tema oscuro
+    const aplicarTemaOscuro = (esOscuro) => {
+        if (esOscuro) {
+            document.body.classList.add('dark-mode');
+            if (btnToggle) btnToggle.innerHTML = '<i class="fas fa-sun"></i>';
         } else {
-            iconoDarkMode.classList.remove('fa-sun');
-            iconoDarkMode.classList.add('fa-moon');
+            document.body.classList.remove('dark-mode');
+            if (btnToggle) btnToggle.innerHTML = '<i class="fas fa-moon"></i>';
         }
-        
-        // Guardar la preferencia en la memoria del navegador
-        localStorage.setItem('tema', tema);
-    });
+    };
+
+    // 1. Revisar qué eligió el usuario la última vez
+    const modoGuardado = localStorage.getItem('darkMode') === 'enabled';
+    aplicarTemaOscuro(modoGuardado);
+
+    // 2. Darle vida al botón
+    if (btnToggle) {
+        btnToggle.addEventListener('click', () => {
+            const estaOscuro = document.body.classList.contains('dark-mode');
+            
+            if (estaOscuro) {
+                // Cambiar a claro
+                localStorage.setItem('darkMode', 'disabled');
+                aplicarTemaOscuro(false);
+            } else {
+                // Cambiar a oscuro
+                localStorage.setItem('darkMode', 'enabled');
+                aplicarTemaOscuro(true);
+            }
+        });
+    }
 });

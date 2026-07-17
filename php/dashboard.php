@@ -21,8 +21,10 @@ $resultado_roles_form = $conn->query($sql_roles);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Administración</title>
-    <link rel="stylesheet" href="../css/dashboard.css?v=20">
+    <link rel="stylesheet" href="../css/dashboard.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../js/modo_oscuro.js?v=<?php echo time(); ?>" defer></script>
+    <script src="../js/buscador.js?v=<?php echo time(); ?>" defer></script>
 </head>
 <body>
     <div class="dashboard-layout">
@@ -42,15 +44,14 @@ $resultado_roles_form = $conn->query($sql_roles);
         <main class="main-content">
             <header class="topbar" style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>Módulo: Gestión de Usuarios</h2>
-                <button id="btn-dark-mode" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #1e3a8a;">
-                    <i class="fas fa-moon"></i>
-                </button>
+                <button id="btn-modo-oscuro" class="btn-toggle"><i class="fas fa-moon"></i></button>
             </header>
 
             <section class="table-section" id="bloqueTabla">
+                <h3>Lista de Usuarios Activos</h3>
                 <div class="action-bar">
-                    <h3>Lista de Usuarios Activos</h3><br><br>
-                    <button class="btn-nuevo" onclick="mostrarFormulario()">+ Nuevo Usuario</button>
+                    <button type="button" class="btn-nuevo" id="btn-nuevo" onclick="mostrarFormulario()">+ Nuevo Usuario</button>
+                    <input type="text" id="buscador" placeholder="Buscar registros...">
                 </div>
                 
                 <table class="data-table">
@@ -185,8 +186,6 @@ $resultado_roles_form = $conn->query($sql_roles);
             </section>
         </main>
     </div>
-
-    <script src="../js/dashboard.js?v=20"></script>
-    <script src="../js/modo_oscuro.js"></script>
+    <script src="../js/dashboard.js?v=<?php echo time(); ?>"></script>
 </body>
 </html>
